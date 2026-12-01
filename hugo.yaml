@@ -1,7 +1,9 @@
 baseURL: "https://www.strobsy.com/"
 languageCode: "en-us"
 title: "Strobsy"
-paginate: 9
+
+pagination:
+  pagerSize: 9
 
 params:
   tagline: "A photography class, documented daily."
