@@ -41,9 +41,9 @@ Since you teach largely the same sequence every year (Warmup 15 is usually Warmu
 
 The yearly cycle:
 
-1. **Start of year:** for each post you're done with from last year, open it in the CMS and flip `draft` to `true`, or set the date and leave it — either way it drops out of the live site and becomes bank inventory.
+1. **Start of year:** for each post you're done with from last year, open it in the CMS and set its **Status** field to Draft (or set the date and leave it) — either way it drops out of the live site and becomes bank inventory.
 2. **When a warmup/project comes up again:** in the CMS, filter by "In the bank (unpublished)", find it by its `number` (e.g. search/sort for `15`), open it, and use **Duplicate** to create a new entry pre-filled with the same title, body, images, and type.
-3. On the duplicate: set `date` to today, flip `draft` to `false`, and edit the body if anything should change this year. Publish.
+3. On the duplicate: set `date` to today, set **Status** to Published, and edit the body if anything should change this year. Publish.
 4. The old banked entry stays in the repo untouched as backup/history; the new one is what's live. Next year, repeat from step 1 using whichever is the most recent instance.
 
 Nothing is ever retyped unless you want to change it, and because every year's publish is a distinct new entry, the Archive naturally accumulates a permanent public record of every year a given item was actually taught — while the bank (draft posts) stays invisible to visitors.

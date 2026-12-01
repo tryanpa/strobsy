@@ -48,11 +48,14 @@ collections:
       - { label: "Title", name: "title", widget: "string" }
       - { label: "Curriculum Number", name: "number", widget: "number", value_type: "int", required: false, hint: "e.g. 15 for \"Warmup 15\" — lets you find and sort the bank by number within a type" }
       - { label: "Date", name: "date", widget: "datetime" }
-      - label: "Unpublished (in the bank, not live on the site)"
+      - label: "Status"
         name: "draft"
-        widget: "boolean"
+        widget: "select"
         default: true
-        hint: "Flip off to publish this instance live. Flip back on at the end of the year to retire it back into the bank for next time."
+        options:
+          - { label: "Published (live on the site)", value: false }
+          - { label: "Draft (in the bank, not live)", value: true }
+        hint: "Set to Published to put this instance live. Set back to Draft at the end of the year to retire it into the bank for next time."
       - label: "Type"
         name: "worktype"
         widget: "select"
