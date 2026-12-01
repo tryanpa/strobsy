@@ -79,17 +79,37 @@ assignmentWindowDays: 10  # how many days an assignment with no due date stays v
 assessmentWindowDays: 5   # same, for assessments
 ```
 
+## Archive pages
+
+Besides the full chronological Archive (`/posts/`, every type mixed together), there are two narrower archives:
+
+- **`/warmups/`** — just `worktype: warmup`, newest first.
+- **`/projects/`** — `worktype: project` and `worktype: assignment` together, grouped into a vertical timeline by month.
+
+Both pages have a List/Card toggle in the top-left (small bit of vanilla JS, `static/js/view-toggle.js` — the rest of the site has none). The chosen view is remembered per-page in the browser's `localStorage`, so it's a per-visitor preference, not something that needs publishing. Warmups default to Card view; Projects & Assignments default to the Timeline (its "list" view).
+
+These are driven by the same `content/posts/` files as the dashboard and full archive — there's nothing new to post or maintain, they just slice the same data differently. `content/warmups.md` and `content/projects.md` are empty stub pages that only exist to point Hugo at the `warmups` and `timeline` layouts; there's no body content for them in the CMS.
+
+## Site navigation
+
+The header/footer links are no longer hardcoded in `hugo.yaml` — they live in `data/nav.yml`, a small `name`/`url` list, and are editable from the CMS admin under the **Navigation** entry (same list-of-pages interface as the About page). Reorder, rename, or add a link there and it updates the live nav on the next CMS-triggered rebuild. Collections in the CMS sidebar appear in the order they're listed in `static/admin/config.yml` — `navigation` is first in that file, so it's pinned at the top; move its block lower in the file (or add new collection blocks above it) to reorder the sidebar itself.
+
 ## Project layout
 
 - `content/posts/` — one Markdown file per post (see content model above)
 - `content/about.md` — the About page
+- `content/warmups.md`, `content/projects.md` — stub pages for the two narrower archives (see above)
+- `data/nav.yml` — site navigation links, CMS-editable
 - `layouts/` — all custom templates (no theme folder — everything lives here directly)
   - `layouts/index.html` — the dashboard logic
+  - `layouts/_default/warmups.html`, `layouts/_default/timeline.html` — the two narrower archive pages
+  - `layouts/partials/view-toggle.html`, `layouts/partials/archive-row.html`, `layouts/partials/timeline-item.html` — shared bits for the archive pages
   - `layouts/partials/project-bucket.html` — Current vs. Still Open logic
   - `layouts/partials/is-active.html` — Assignment/Assessment active-or-expired logic
   - `layouts/partials/type-chip.html` — the colored label on each card
 - `static/css/style.css` — the entire design in one file
-- `hugo.yaml` — site config, menu, dashboard window params
+- `static/js/view-toggle.js` — List/Card toggle for the two narrower archive pages
+- `hugo.yaml` — site config, dashboard window params
 
 ## Deploying to Cloudflare Pages
 

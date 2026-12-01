@@ -1,0 +1,21 @@
+{{/*
+  Renders one entry on the vertical project/assignment timeline.
+  Usage: {{ partial "timeline-item.html" $post }}
+*/}}
+{{ $post := . }}
+<article class="timeline-item">
+  <span class="timeline-dot" aria-hidden="true"></span>
+  <div class="timeline-card">
+    <p class="card-meta">
+      {{ partial "type-chip.html" $post }}
+      <span class="card-date">{{ $post.Date.Format "Jan 2, 2006" }}</span>
+      {{ with $post.Params.due }}<span class="card-due">Due {{ (time.AsTime .).Format "Jan 2" }}</span>{{ end }}
+    </p>
+    <h3 class="timeline-title"><a href="{{ $post.RelPermalink }}">{{ $post.Title }}</a></h3>
+    {{ if $post.Description }}
+      <p class="timeline-excerpt">{{ $post.Description }}</p>
+    {{ else }}
+      <p class="timeline-excerpt">{{ $post.Summary | plainify | truncate 140 }}</p>
+    {{ end }}
+  </div>
+</article>

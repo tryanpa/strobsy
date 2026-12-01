@@ -1,0 +1,16 @@
+{{/*
+  Renders a List/Card view toggle for an archive page.
+  Usage: {{ partial "view-toggle.html" (dict "storageKey" "warmups-view" "defaultView" "card" "labelList" "List" "labelCard" "Card") }}
+  storageKey : localStorage key the chosen view is remembered under (required)
+  defaultView: "list" or "card" — view shown on first visit (default "card")
+  labelList  : button text for the list/timeline view (default "List")
+  labelCard  : button text for the card view (default "Card")
+*/}}
+{{ $key := .storageKey }}
+{{ $default := .defaultView | default "card" }}
+{{ $labelList := .labelList | default "List" }}
+{{ $labelCard := .labelCard | default "Card" }}
+<div class="view-toggle" data-view-toggle data-storage-key="{{ $key }}" data-default-view="{{ $default }}">
+  <button type="button" class="view-toggle-btn" data-view="list">{{ $labelList }}</button>
+  <button type="button" class="view-toggle-btn" data-view="card">{{ $labelCard }}</button>
+</div>

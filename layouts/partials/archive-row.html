@@ -1,0 +1,13 @@
+{{/*
+  Compact single-line row for an archive's "list" view.
+  Usage: {{ partial "archive-row.html" $post }}
+*/}}
+{{ $post := . }}
+<li class="archive-row">
+  <a class="archive-row-link" href="{{ $post.RelPermalink }}">
+    {{ partial "type-chip.html" $post }}
+    <span class="archive-row-date">{{ $post.Date.Format "Jan 2, 2006" }}</span>
+    <span class="archive-row-title">{{ $post.Title }}</span>
+    {{ with $post.Params.due }}<span class="archive-row-due">Due {{ (time.AsTime .).Format "Jan 2" }}</span>{{ end }}
+  </a>
+</li>

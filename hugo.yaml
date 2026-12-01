@@ -15,17 +15,8 @@ params:
   assignmentWindowDays: 10  # assignment age <= this (and not past its due date) => shown
   assessmentWindowDays: 5   # assessment age <= this (and not past its due date) => shown
 
-menu:
-  main:
-    - name: "Home"
-      url: "/"
-      weight: 1
-    - name: "Archive"
-      url: "/posts/"
-      weight: 2
-    - name: "About"
-      url: "/about/"
-      weight: 3
+# Main nav is no longer defined here — it's a CMS-editable data file,
+# see data/nav.yml (managed from the "Navigation" entry in the content manager).
 
 markup:
   goldmark:

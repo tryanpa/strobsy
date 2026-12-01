@@ -1,0 +1,47 @@
+{{ define "main" }}
+{{ $all := where .Site.RegularPages "Type" "posts" }}
+{{ $items := where $all "Params.worktype" "in" (slice "project" "assignment") }}
+{{ $items = $items.ByDate.Reverse }}
+
+<section class="wrap list-page archive-page" data-archive>
+  <header class="list-head">
+    <p class="eyebrow">Archive &middot; Timeline</p>
+    <h1>{{ .Title }}</h1>
+  </header>
+
+  {{ if gt (len $items) 0 }}
+    {{ partial "view-toggle.html" (dict "storageKey" "projects-view" "defaultView" "list" "labelList" "Timeline" "labelCard" "Card") }}
+
+    <div class="archive-view" data-view="list">
+      <div class="timeline">
+        {{ $currentMonth := "" }}
+        {{ range $items }}
+          {{ $month := .Date.Format "January 2006" }}
+          {{ if ne $month $currentMonth }}
+            {{ if ne $currentMonth "" }}</div>{{ end }}
+            <h2 class="timeline-month">{{ $month }}</h2>
+            <div class="timeline-group">
+            {{ $currentMonth = $month }}
+          {{ end }}
+          {{ partial "timeline-item.html" . }}
+        {{ end }}
+        {{ if ne $currentMonth "" }}</div>{{ end }}
+      </div>
+    </div>
+
+    <div class="archive-view" data-view="card" hidden>
+      <div class="card-grid">
+        {{ range $i, $p := $items }}
+          {{ partial "post-card.html" (dict "post" $p "index" $i) }}
+        {{ end }}
+      </div>
+    </div>
+  {{ else }}
+    <p class="archive-empty">No projects or assignments published yet.</p>
+  {{ end }}
+</section>
+{{ end }}
+
+{{ define "scripts" }}
+<script src="{{ "js/view-toggle.js" | relURL }}" defer></script>
+{{ end }}

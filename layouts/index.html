@@ -64,6 +64,10 @@
 {{ partial "dashboard-section.html" (dict "title" "Assessments" "posts" $activeAssessments) }}
 
 <section class="wrap archive-link-row">
-  <a class="feed-all" href="{{ "/posts/" | relURL }}">See the full archive &rarr;</a>
+  <a class="feed-all" href="{{ "/warmups/" | relURL }}">Warmup archive &rarr;</a>
+  <span class="archive-link-sep" aria-hidden="true">&middot;</span>
+  <a class="feed-all" href="{{ "/projects/" | relURL }}">Projects &amp; assignments &rarr;</a>
+  <span class="archive-link-sep" aria-hidden="true">&middot;</span>
+  <a class="feed-all" href="{{ "/posts/" | relURL }}">Full archive &rarr;</a>
 </section>
 {{ end }}

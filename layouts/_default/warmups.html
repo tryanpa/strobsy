@@ -1,0 +1,37 @@
+{{ define "main" }}
+{{ $warmups := where (where .Site.RegularPages "Type" "posts") "Params.worktype" "warmup" }}
+{{ $warmups = $warmups.ByDate.Reverse }}
+
+<section class="wrap list-page archive-page" data-archive>
+  <header class="list-head">
+    <p class="eyebrow">Archive &middot; Chronological</p>
+    <h1>{{ .Title }}</h1>
+  </header>
+
+  {{ if gt (len $warmups) 0 }}
+    {{ partial "view-toggle.html" (dict "storageKey" "warmups-view" "defaultView" "card") }}
+
+    <div class="archive-view" data-view="card">
+      <div class="card-grid">
+        {{ range $i, $p := $warmups }}
+          {{ partial "post-card.html" (dict "post" $p "index" $i) }}
+        {{ end }}
+      </div>
+    </div>
+
+    <div class="archive-view" data-view="list" hidden>
+      <ol class="archive-list">
+        {{ range $warmups }}
+          {{ partial "archive-row.html" . }}
+        {{ end }}
+      </ol>
+    </div>
+  {{ else }}
+    <p class="archive-empty">No warmups published yet.</p>
+  {{ end }}
+</section>
+{{ end }}
+
+{{ define "scripts" }}
+<script src="{{ "js/view-toggle.js" | relURL }}" defer></script>
+{{ end }}

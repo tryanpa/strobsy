@@ -13,6 +13,21 @@ media_folder: "static/images/uploads"
 public_folder: "/images/uploads"
 
 collections:
+  - name: "navigation"
+    label: "Navigation"
+    files:
+      - label: "Site Navigation"
+        name: "nav"
+        file: "data/nav.yml"
+        fields:
+          - label: "Links"
+            name: "items"
+            widget: "list"
+            summary: "{{fields.name}} — {{fields.url}}"
+            fields:
+              - { label: "Label", name: "name", widget: "string" }
+              - { label: "URL", name: "url", widget: "string", hint: "e.g. /warmups/, /projects/, /about/" }
+
   - name: "posts"
     label: "Posts"
     folder: "content/posts"
