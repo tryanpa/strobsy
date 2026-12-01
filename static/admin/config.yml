@@ -1,8 +1,8 @@
 backend:
   name: github
-  repo: YOUR_GITHUB_USERNAME/strobsy   # <-- change to your actual GitHub owner/repo
+  repo: tryanpa/strobsy
   branch: main
-  base_url: https://sveltia-cms-auth.YOUR_SUBDOMAIN.workers.dev   # <-- set after deploying the auth Worker (see README)
+  base_url: https://sveltia-cms-auth.thomasrpadney.workers.dev
   auth_endpoint: auth
 
 # Lets you click "Preview" from the CMS and land on the live/staged page
