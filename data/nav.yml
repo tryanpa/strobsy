@@ -7,7 +7,7 @@ items:
     url: /projects/
   - name: Archive
     url: /posts/
-  - name: Test
-    url: http://www.apple.com
   - name: About
     url: /about/
+  - name: Test
+    url: http://www.apple.com
