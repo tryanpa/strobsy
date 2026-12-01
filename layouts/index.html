@@ -1,0 +1,69 @@
+{{ define "main" }}
+{{ $allPosts := where .Site.RegularPages "Type" "posts" }}
+
+{{/* ---- Today's Warmup: most recent warmup post ---- */}}
+{{ $warmups := where $allPosts "Params.worktype" "warmup" }}
+{{ $warmups = $warmups.ByDate.Reverse }}
+{{ $warmup := index $warmups 0 }}
+
+{{/* ---- Projects: bucket into current / still-open, skip hidden (closed) ---- */}}
+{{ $projects := where $allPosts "Params.worktype" "project" }}
+{{ $current := slice }}
+{{ $stillOpen := slice }}
+{{ range $projects.ByDate.Reverse }}
+  {{ $bucket := partial "project-bucket.html" . }}
+  {{ if eq $bucket "current" }}
+    {{ $current = $current | append . }}
+  {{ else if eq $bucket "still-open" }}
+    {{ $stillOpen = $stillOpen | append . }}
+  {{ end }}
+{{ end }}
+
+{{/* ---- Assignments: active ones only ---- */}}
+{{ $assignmentWindow := .Site.Params.assignmentWindowDays | default 10 }}
+{{ $assignments := where $allPosts "Params.worktype" "assignment" }}
+{{ $activeAssignments := slice }}
+{{ range $assignments.ByDate.Reverse }}
+  {{ if partial "is-active.html" (dict "post" . "window" $assignmentWindow) }}
+    {{ $activeAssignments = $activeAssignments | append . }}
+  {{ end }}
+{{ end }}
+
+{{/* ---- Assessments: active ones only, section omitted entirely if none ---- */}}
+{{ $assessmentWindow := .Site.Params.assessmentWindowDays | default 5 }}
+{{ $assessments := where $allPosts "Params.worktype" "assessment" }}
+{{ $activeAssessments := slice }}
+{{ range $assessments.ByDate.Reverse }}
+  {{ if partial "is-active.html" (dict "post" . "window" $assessmentWindow) }}
+    {{ $activeAssessments = $activeAssessments | append . }}
+  {{ end }}
+{{ end }}
+
+<section class="hero">
+  <div class="wrap hero-inner">
+    <a class="hero-wordmark" href="{{ "/" | relURL }}" aria-label="Strobsy home">
+      <img class="hero-wordmark-logo" src="{{ "images/strobsy-logo.png" | relURL }}" alt="Strobsy">
+    </a>
+    <p class="eyebrow">{{ now.Format "Monday, January 2" }}</p>
+    {{ with $warmup }}
+      <p class="hero-kicker">Today's Warmup</p>
+      <h1 class="hero-title"><a href="{{ .RelPermalink }}">{{ .Title }}</a></h1>
+      <p class="hero-excerpt">{{ if .Description }}{{ .Description }}{{ else }}{{ .Summary | plainify | truncate 180 }}{{ end }}</p>
+      <a class="hero-link" href="{{ .RelPermalink }}">View the warmup &rarr;</a>
+    {{ else }}
+      <h1 class="hero-title">Strobsy</h1>
+      <p class="hero-excerpt">{{ .Site.Params.tagline }}</p>
+    {{ end }}
+  </div>
+  <div class="hero-media" aria-hidden="true"></div>
+</section>
+
+{{ partial "dashboard-section.html" (dict "title" "Current Projects" "posts" $current) }}
+{{ partial "dashboard-section.html" (dict "title" "Still Open Projects" "posts" $stillOpen) }}
+{{ partial "dashboard-section.html" (dict "title" "Assignments" "posts" $activeAssignments) }}
+{{ partial "dashboard-section.html" (dict "title" "Assessments" "posts" $activeAssessments) }}
+
+<section class="wrap archive-link-row">
+  <a class="feed-all" href="{{ "/posts/" | relURL }}">See the full archive &rarr;</a>
+</section>
+{{ end }}

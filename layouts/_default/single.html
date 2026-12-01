@@ -1,0 +1,19 @@
+{{ define "main" }}
+<article class="wrap post">
+  <header class="post-head">
+    <p class="eyebrow">
+      {{ partial "type-chip.html" . }}
+      <span class="eyebrow-date">{{ .Date.Format "Monday, January 2, 2006" }}</span>
+      {{ with .Params.due }}<span class="card-due">Due {{ (time.AsTime .).Format "Monday, January 2" }}</span>{{ end }}
+    </p>
+    <h1>{{ .Title }}</h1>
+  </header>
+  <div class="post-media" aria-hidden="true"></div>
+  <div class="post-body">
+    {{ .Content }}
+  </div>
+  <footer class="post-foot">
+    <a href="{{ "/posts/" | relURL }}">&larr; Back to the archive</a>
+  </footer>
+</article>
+{{ end }}

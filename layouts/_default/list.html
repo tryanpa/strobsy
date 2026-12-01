@@ -1,0 +1,13 @@
+{{ define "main" }}
+<section class="wrap list-page">
+  <header class="list-head">
+    <p class="eyebrow">Archive</p>
+    <h1>{{ .Title }}</h1>
+  </header>
+  <div class="card-grid">
+    {{ range $i, $p := .Pages.ByDate.Reverse }}
+      {{ partial "post-card.html" (dict "post" $p "index" $i) }}
+    {{ end }}
+  </div>
+</section>
+{{ end }}

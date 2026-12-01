@@ -1,0 +1,21 @@
+{{ $post := .post }}
+{{ $idx := .index | default 0 }}
+{{ $variant := mod $idx 4 }}
+<article class="card card--{{ $variant }}">
+  <a class="card-media" href="{{ $post.RelPermalink }}" aria-hidden="true">
+    <span class="card-media-ph"></span>
+  </a>
+  <div class="card-body">
+    <p class="card-meta">
+      {{ partial "type-chip.html" $post }}
+      <span class="card-date">{{ $post.Date.Format "Jan 2, 2006" }}</span>
+      {{ with $post.Params.due }}<span class="card-due">Due {{ (time.AsTime .).Format "Jan 2" }}</span>{{ end }}
+    </p>
+    <h3 class="card-title"><a href="{{ $post.RelPermalink }}">{{ $post.Title }}</a></h3>
+    {{ if $post.Description }}
+      <p class="card-excerpt">{{ $post.Description }}</p>
+    {{ else }}
+      <p class="card-excerpt">{{ $post.Summary | plainify | truncate 120 }}</p>
+    {{ end }}
+  </div>
+</article>

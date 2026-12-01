@@ -1,0 +1,8 @@
+{{/*
+  Renders a small colored label for a post's type.
+  Usage: {{ partial "type-chip.html" $p }}
+*/}}
+{{ $type := .Params.worktype | default "note" }}
+{{ $labels := dict "warmup" "Warmup" "project" "Project" "assignment" "Assignment" "assessment" "Assessment" "note" "Note" }}
+{{ $label := index $labels $type }}
+<span class="chip chip--{{ $type }}">{{ $label }}</span>

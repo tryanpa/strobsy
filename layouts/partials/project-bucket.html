@@ -1,0 +1,20 @@
+{{/*
+  Buckets a "project" post for the dashboard.
+  Usage: {{ partial "project-bucket.html" $p }}
+  Returns one of: "current", "still-open", "hidden"
+    - closed: true in front matter => "hidden" (archive only)
+    - age <= site currentProjectDays => "current"
+    - otherwise (and not closed) => "still-open" (students can still turn it in)
+*/}}
+{{ $post := . }}
+{{ $bucket := "still-open" }}
+{{ if $post.Params.closed }}
+  {{ $bucket = "hidden" }}
+{{ else }}
+  {{ $age := partial "age-days.html" $post }}
+  {{ $window := $post.Site.Params.currentProjectDays | default 4 }}
+  {{ if le $age $window }}
+    {{ $bucket = "current" }}
+  {{ end }}
+{{ end }}
+{{ return $bucket }}

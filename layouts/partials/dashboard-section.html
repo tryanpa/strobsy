@@ -1,0 +1,16 @@
+{{/*
+  Renders one dashboard section if it has at least one post.
+  Usage: {{ partial "dashboard-section.html" (dict "title" "Current Projects" "posts" $list) }}
+*/}}
+{{ $title := .title }}
+{{ $posts := .posts }}
+{{ if gt (len $posts) 0 }}
+<section class="wrap dash-section">
+  <h2 class="dash-heading">{{ $title }}</h2>
+  <div class="card-grid">
+    {{ range $i, $p := $posts }}
+      {{ partial "post-card.html" (dict "post" $p "index" $i) }}
+    {{ end }}
+  </div>
+</section>
+{{ end }}

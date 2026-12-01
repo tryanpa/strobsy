@@ -1,0 +1,31 @@
+baseURL: "https://www.strobsy.com/"
+languageCode: "en-us"
+title: "Strobsy"
+paginate: 9
+
+params:
+  tagline: "A photography class, documented daily."
+  accent: "#ff00e4"
+  # Dashboard windows: how many days after posting a project/assignment/
+  # assessment still counts as "active" before it drops off the homepage
+  # (it always stays visible in the Archive regardless of these windows).
+  currentProjectDays: 4     # project age <= this => "Current Projects"
+  assignmentWindowDays: 10  # assignment age <= this (and not past its due date) => shown
+  assessmentWindowDays: 5   # assessment age <= this (and not past its due date) => shown
+
+menu:
+  main:
+    - name: "Home"
+      url: "/"
+      weight: 1
+    - name: "Archive"
+      url: "/posts/"
+      weight: 2
+    - name: "About"
+      url: "/about/"
+      weight: 3
+
+markup:
+  goldmark:
+    renderer:
+      unsafe: true

@@ -1,0 +1,6 @@
+{{/*
+  Returns the whole number of days between a page's .Date and now.
+  Usage: {{ partial "age-days.html" $page }}
+*/}}
+{{ $diffSeconds := sub now.Unix .Date.Unix }}
+{{ return (div $diffSeconds 86400) }}

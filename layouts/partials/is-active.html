@@ -1,0 +1,29 @@
+{{/*
+  Decides whether an assignment/assessment post still belongs on the
+  homepage dashboard.
+  Usage: {{ partial "is-active.html" (dict "post" $p "window" 10) }}
+  Rules, in order:
+    1. closed: true in front matter always hides it.
+    2. A "due" date in front matter wins over the window: active until
+       the due date passes, regardless of how old the post is.
+    3. Otherwise, active while the post is no older than "window" days.
+*/}}
+{{ $post := .post }}
+{{ $window := .window }}
+{{ $active := true }}
+{{ if $post.Params.closed }}
+  {{ $active = false }}
+{{ else if $post.Params.due }}
+  {{ $due := time.AsTime $post.Params.due }}
+  {{ if $due }}
+    {{ if gt now.Unix $due.Unix }}
+      {{ $active = false }}
+    {{ end }}
+  {{ end }}
+{{ else }}
+  {{ $age := partial "age-days.html" $post }}
+  {{ if gt $age $window }}
+    {{ $active = false }}
+  {{ end }}
+{{ end }}
+{{ return $active }}
