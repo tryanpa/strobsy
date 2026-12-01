@@ -1,11 +1,13 @@
 items:
-  - name: "Home"
-    url: "/"
-  - name: "Warmups"
-    url: "/warmups/"
-  - name: "Projects"
-    url: "/projects/"
-  - name: "Archive"
-    url: "/posts/"
-  - name: "About"
-    url: "/about/"
+  - name: Home
+    url: /
+  - name: Warmups
+    url: /warmups/
+  - name: Projects
+    url: /projects/
+  - name: Archive
+    url: /posts/
+  - name: About
+    url: /about/
+  - name: Test
+    url: /test/
