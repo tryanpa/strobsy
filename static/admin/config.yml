@@ -31,7 +31,7 @@ collections:
       - { label: "Currently live", field: "draft", pattern: false }
     fields:
       - { label: "Title", name: "title", widget: "string" }
-      - { label: "Curriculum Number", name: "number", widget: "number", valueType: "int", required: false, hint: "e.g. 15 for \"Warmup 15\" — lets you find and sort the bank by number within a type" }
+      - { label: "Curriculum Number", name: "number", widget: "number", value_type: "int", required: false, hint: "e.g. 15 for \"Warmup 15\" — lets you find and sort the bank by number within a type" }
       - { label: "Date", name: "date", widget: "datetime" }
       - label: "Unpublished (in the bank, not live on the site)"
         name: "draft"
