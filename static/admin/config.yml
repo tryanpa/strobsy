@@ -26,7 +26,7 @@ collections:
             summary: "{{fields.name}} — {{fields.url}}"
             fields:
               - { label: "Label", name: "name", widget: "string" }
-              - { label: "URL", name: "url", widget: "string", hint: "e.g. /warmups/, /projects/, /about/" }
+              - { label: "URL", name: "url", widget: "string", hint: "An internal path like /warmups/ or /syllabus/, or a full external link like https://example.com" }
 
   - name: "posts"
     label: "Posts"
@@ -77,3 +77,18 @@ collections:
         fields:
           - { label: "Title", name: "title", widget: "string" }
           - { label: "Body", name: "body", widget: "markdown" }
+
+  - name: "pages"
+    label: "Pages"
+    folder: "content/pages"
+    create: true
+    slug: "{{slug}}"
+    identifier_field: title
+    fields:
+      - { label: "Title", name: "title", widget: "string" }
+      - label: "URL Path"
+        name: "url"
+        widget: "string"
+        required: false
+        hint: "Optional. e.g. /syllabus/ — set this to control exactly where the page lives. Leave blank and it publishes under /pages/<title>/."
+      - { label: "Body", name: "body", widget: "markdown" }

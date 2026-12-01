@@ -90,14 +90,21 @@ Both pages have a List/Card toggle in the top-left (small bit of vanilla JS, `st
 
 These are driven by the same `content/posts/` files as the dashboard and full archive — there's nothing new to post or maintain, they just slice the same data differently. `content/warmups.md` and `content/projects.md` are empty stub pages that only exist to point Hugo at the `warmups` and `timeline` layouts; there's no body content for them in the CMS.
 
-## Site navigation
+## Site navigation and new pages
 
-The header/footer links are no longer hardcoded in `hugo.yaml` — they live in `data/nav.yml`, a small `name`/`url` list, and are editable from the CMS admin under the **Navigation** entry (same list-of-pages interface as the About page). Reorder, rename, or add a link there and it updates the live nav on the next CMS-triggered rebuild. Collections in the CMS sidebar appear in the order they're listed in `static/admin/config.yml` — `navigation` is first in that file, so it's pinned at the top; move its block lower in the file (or add new collection blocks above it) to reorder the sidebar itself.
+The header/footer links are no longer hardcoded in `hugo.yaml` — they live in `data/nav.yml`, a small `name`/`url` list, and are editable from the CMS admin under the **Navigation** entry. Click into its "Site Navigation" file and use the **Links** list field's Add button to add a new link — the URL can be an internal path (`/warmups/`) or a full external address (`https://example.com`); both work. Reorder, rename, or remove links there and it updates the live nav on the next CMS-triggered rebuild.
+
+**About Page** is intentionally a fixed, single-entry collection (a Sveltia/Decap "files" collection) — it only ever edits `content/about.md`, so there's no "Add new" button there, by design.
+
+To create brand-new standalone pages (a syllabus, a policies page, anything that isn't a post or the About page), use the **Pages** collection instead — it does have an "Add new" button. Give it a title and, optionally, a URL Path (e.g. `/syllabus/`) to control exactly where it publishes; leave the URL Path blank and it lands under `/pages/<title>/`. New pages aren't added to the nav automatically — add a link to them from the Navigation entry above once published.
+
+Collections in the CMS sidebar appear in the order they're listed in `static/admin/config.yml` — reorder that file's `collections:` blocks to reorder the sidebar itself.
 
 ## Project layout
 
 - `content/posts/` — one Markdown file per post (see content model above)
-- `content/about.md` — the About page
+- `content/about.md` — the About page (singleton, not CMS-creatable — see above)
+- `content/pages/` — CMS-creatable standalone pages (syllabus, policies, etc.)
 - `content/warmups.md`, `content/projects.md` — stub pages for the two narrower archives (see above)
 - `data/nav.yml` — site navigation links, CMS-editable
 - `layouts/` — all custom templates (no theme folder — everything lives here directly)
