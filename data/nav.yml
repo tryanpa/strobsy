@@ -10,4 +10,4 @@ items:
   - name: About
     url: /about/
   - name: Test
-    url: http://www.apple.com
+    url: /test/
