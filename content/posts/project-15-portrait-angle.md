@@ -9,6 +9,12 @@ due: 2026-12-17T10:43:00
 closed: false
 cover: /images/uploads/proj_15_cover.jpg
 cover_position: top
+learning_target: I can use posing techniques and photography composition skills to create engaging photographs that communicate a variety of poses and expressions.
+success_criteria:
+  - I photographed a variety of poses that demonstrate creativity and planning.
+  - I used composition techniques to make my images visually interesting.
+  - I directed my subject(s) to create clear expressions, gestures, and body positions.
+  - I completed the Connect 4 challenge requirements and submitted high-quality photographs
 ---
 
 Taking pictures of people can be stressful, but portraiture is one of the primary reasons photography was created. Early pioneers wanted to take pictures of people. Some portraits are head-on shots, like Steichen's face-view picture of Greta Garbo above. Some incorporate different angles of the human face.
