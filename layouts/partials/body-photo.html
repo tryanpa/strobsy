@@ -1,0 +1,16 @@
+{{/*
+  Returns the URL of the first image found in the rendered post body,
+  or an empty string if the body has no photo. Ignores the explicit
+  Cover Photo field entirely -- the cover only ever shows on card
+  thumbnails, never duplicated into the single-post view, so this is
+  purely for deciding whether the post page needs the decorative
+  placeholder up top.
+  Usage: {{ $photo := partial "body-photo.html" $post }}
+*/}}
+{{ $post := . }}
+{{ $src := "" }}
+{{ $matches := findRE "<img[^>]*src=\"[^\"]*\"" $post.Content 1 }}
+{{ if $matches }}
+  {{ $src = replaceRE "^<img[^>]*src=\"([^\"]*)\".*$" "$1" (index $matches 0) }}
+{{ end }}
+{{ return $src }}

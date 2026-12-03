@@ -1,8 +1,0 @@
-{{/*
-  Returns the explicitly-set Cover Photo for a post (the "cover" front
-  matter field), or an empty string if none was set. Does NOT fall back
-  to scanning the body -- use card-cover.html for that.
-  Usage: {{ $cover := partial "explicit-cover.html" $post }}
-*/}}
-{{ $post := . }}
-{{ return ($post.Params.cover | default "") }}

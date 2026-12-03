@@ -8,18 +8,12 @@
     </p>
     <h1>{{ .Title }}</h1>
   </header>
-  {{ $explicitCover := partial "explicit-cover.html" . }}
-  {{ $anyPhoto := partial "card-cover.html" . }}
-  {{ if $explicitCover }}
-    {{/* An explicit Cover Photo was set -- show it; it wouldn't otherwise appear on this page. */}}
-    <div class="post-media post-media--photo">
-      <img src="{{ $explicitCover | relURL }}" alt="">
-    </div>
-  {{ else if not $anyPhoto }}
-    {{/* No cover and no photo anywhere in the body -- show the decorative placeholder. */}}
+  {{ $bodyPhoto := partial "body-photo.html" . }}
+  {{ if not $bodyPhoto }}
+    {{/* No photo in the body -- show the decorative placeholder. The Cover Photo (if set) only appears on card thumbnails; it's never repeated here. */}}
     <div class="post-media post-media--empty" aria-hidden="true"></div>
   {{ end }}
-  {{/* Otherwise: the body already has a photo and will show it in place -- no separate box. */}}
+  {{/* Otherwise: the body already has a photo and will show it in place at its natural size, uncropped. */}}
   <div class="post-body">
     {{ .Content }}
   </div>

@@ -72,7 +72,17 @@ collections:
         name: "cover"
         widget: "image"
         required: false
-        hint: "Optional. Leave this blank and the first photo you drop into the body below is used automatically, the same way Blogger did it. Only set this if the first body photo isn't the one you want as the cover."
+        hint: "Optional. Leave this blank and the first photo you drop into the body below is used automatically, the same way Blogger did it. Only set this if the first body photo isn't the one you want as the cover. Shown only on the homepage/archive thumbnail, never repeated on the post page itself."
+      - label: "Cover Photo Position"
+        name: "cover_position"
+        widget: "select"
+        required: false
+        default: "center"
+        options:
+          - { label: "Center (default)", value: "center" }
+          - { label: "Top -- use when the subject is near the top of the photo", value: "top" }
+          - { label: "Bottom -- use when the subject is near the bottom of the photo", value: "bottom" }
+        hint: "Only matters if the thumbnail crop is cutting off something important, like a face near the top of a jump photo."
       - { label: "Body", name: "body", widget: "markdown" }
 
   - name: "about"
