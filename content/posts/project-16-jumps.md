@@ -7,6 +7,8 @@ worktype: project
 description: Inspired by Philippe Halsman's Jumps -- photograph a partner mid-jump and submit your best shot with a contact sheet.
 due: 2026-12-17T09:17:00
 closed: false
+cover: ''
+cover_position: top
 images: []
 ---
 
