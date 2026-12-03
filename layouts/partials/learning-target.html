@@ -1,0 +1,22 @@
+{{/*
+  Renders the optional Learning Target / Success Criteria dropdown for a
+  post. Shows nothing at all if the Learning Target field is blank.
+  Usage: {{ partial "learning-target.html" . }}
+*/}}
+{{ $post := . }}
+{{ with $post.Params.learning_target }}
+  {{ $target := . }}
+  <details class="learning-target" open>
+    <summary>{{ $post.Title }}: Learning Target &amp; Success Criteria</summary>
+    <div class="learning-target-body">
+      <p class="lt-label">Learning Target:</p>
+      <p class="lt-text">{{ $target }}</p>
+      {{ with $post.Params.success_criteria }}
+        <p class="lt-label">Success Criteria:</p>
+        <ul class="lt-criteria">
+          {{ range . }}<li>{{ . }}</li>{{ end }}
+        </ul>
+      {{ end }}
+    </div>
+  </details>
+{{ end }}

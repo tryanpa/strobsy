@@ -8,6 +8,7 @@
     </p>
     <h1>{{ .Title }}</h1>
   </header>
+  {{ partial "learning-target.html" . }}
   {{ $bodyPhoto := partial "body-photo.html" . }}
   {{ if not $bodyPhoto }}
     {{/* No photo in the body -- show the decorative placeholder. The Cover Photo (if set) only appears on card thumbnails; it's never repeated here. */}}

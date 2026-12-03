@@ -434,6 +434,48 @@ a:hover { color: var(--accent); }
 /* A standalone image sits alone in its own <p> -- drop that paragraph's own
    bottom margin so it doesn't stack with the image's margin above. */
 .post-body p:has(> img:only-child) { margin-bottom: 0; }
+/* ---------- Learning Target / Success Criteria dropdown ---------- */
+.learning-target {
+  background: #000;
+  border: 1px solid var(--accent);
+  border-radius: 6px;
+  color: #fff;
+  margin: 24px 0;
+  padding: 12px 16px;
+}
+.learning-target summary {
+  color: var(--accent);
+  font-size: 1.1em;
+  font-weight: bold;
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.learning-target summary::-webkit-details-marker { display: none; }
+.learning-target summary::before {
+  content: "+";
+  display: inline-block;
+  width: 1em;
+  text-align: center;
+}
+.learning-target[open] summary::before { content: "\2212"; }
+.learning-target[open] summary { margin-bottom: 12px; }
+.learning-target-body {
+  border-top: 1px solid #333;
+  padding-top: 12px;
+}
+.lt-label {
+  color: var(--accent);
+  font-size: 1.05em;
+  font-weight: bold;
+  margin: 0 0 4px;
+}
+.lt-text { color: #fff; margin: 0 0 14px; line-height: 1.5; }
+.lt-criteria { color: #fff; line-height: 1.6; margin: 0; padding-left: 20px; }
+.lt-criteria li { margin-bottom: 4px; }
+
 .post-foot {
   margin-top: 40px;
   padding-top: 20px;
