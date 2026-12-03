@@ -14,6 +14,12 @@ params:
   currentProjectDays: 4     # project age <= this => "Current Projects"
   assignmentWindowDays: 10  # assignment age <= this (and not past its due date) => shown
   assessmentWindowDays: 5   # assessment age <= this (and not past its due date) => shown
+  # Caps on the homepage dashboard, so a section with no manual "Close early"
+  # cleanup doesn't just grow forever. Older ones still appear in the
+  # Projects & Assignments archive and the full Archive -- they just drop off
+  # the homepage dashboard once newer ones push them past the cap.
+  stillOpenDashboardMax: 6   # most recent "Still Open Projects" cards shown
+  assignmentDashboardMax: 6  # most recent "Assignments" cards shown
 
 # Main nav is no longer defined here — it's a CMS-editable data file,
 # see data/nav.yml (managed from the "Navigation" entry in the content manager).

@@ -6,7 +6,8 @@
 {{ $warmups = $warmups.ByDate.Reverse }}
 {{ $warmup := index $warmups 0 }}
 
-{{/* ---- Projects: bucket into current / still-open, skip hidden (closed) ---- */}}
+{{/* ---- Projects: bucket into current / still-open (capped), skip hidden (closed) ---- */}}
+{{ $projectCap := .Site.Params.stillOpenDashboardMax | default 6 }}
 {{ $projects := where $allPosts "Params.worktype" "project" }}
 {{ $current := slice }}
 {{ $stillOpen := slice }}
@@ -18,9 +19,11 @@
     {{ $stillOpen = $stillOpen | append . }}
   {{ end }}
 {{ end }}
+{{ $stillOpen = first $projectCap $stillOpen }}
 
-{{/* ---- Assignments: active ones only ---- */}}
+{{/* ---- Assignments: active ones only, capped to the most recent ---- */}}
 {{ $assignmentWindow := .Site.Params.assignmentWindowDays | default 10 }}
+{{ $assignmentCap := .Site.Params.assignmentDashboardMax | default 6 }}
 {{ $assignments := where $allPosts "Params.worktype" "assignment" }}
 {{ $activeAssignments := slice }}
 {{ range $assignments.ByDate.Reverse }}
@@ -28,6 +31,7 @@
     {{ $activeAssignments = $activeAssignments | append . }}
   {{ end }}
 {{ end }}
+{{ $activeAssignments = first $assignmentCap $activeAssignments }}
 
 {{/* ---- Assessments: active ones only, section omitted entirely if none ---- */}}
 {{ $assessmentWindow := .Site.Params.assessmentWindowDays | default 5 }}
