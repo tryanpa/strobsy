@@ -14,7 +14,13 @@
 
 * { box-sizing: border-box; }
 
-html { background: var(--bg); }
+html {
+  background: var(--bg);
+  /* Reserve the scrollbar's space on every page, whether or not that page
+     actually scrolls, so centered content (like the nav bar) doesn't shift
+     left/right depending on which page you're on. */
+  scrollbar-gutter: stable;
+}
 
 body {
   margin: 0;
@@ -419,7 +425,15 @@ a:hover { color: var(--accent); }
 }
 .post-body { font-size: 1.05rem; color: #d9d6d0; }
 .post-body p { margin: 0 0 1.2em; }
-.post-body img { max-width: 100%; border-radius: 8px; }
+.post-body img {
+  display: block;
+  max-width: 100%;
+  margin: 1.2em auto;
+  border-radius: 8px;
+}
+/* A standalone image sits alone in its own <p> -- drop that paragraph's own
+   bottom margin so it doesn't stack with the image's margin above. */
+.post-body p:has(> img:only-child) { margin-bottom: 0; }
 .post-foot {
   margin-top: 40px;
   padding-top: 20px;
