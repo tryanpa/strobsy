@@ -8,7 +8,14 @@
     </p>
     <h1>{{ .Title }}</h1>
   </header>
-  <div class="post-media" aria-hidden="true"></div>
+  {{ $cover := partial "explicit-cover.html" . }}
+  {{ if $cover }}
+    <div class="post-media post-media--photo">
+      <img src="{{ $cover | relURL }}" alt="">
+    </div>
+  {{ else }}
+    <div class="post-media post-media--empty" aria-hidden="true"></div>
+  {{ end }}
   <div class="post-body">
     {{ .Content }}
   </div>

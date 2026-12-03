@@ -338,6 +338,14 @@ a:hover { color: var(--accent); }
   display: block;
 }
 
+.card-media-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
 /* Rotating placeholder gradients standing in for real photography */
 .card--0 .card-media-ph { background: linear-gradient(135deg, #2a2420, #15171a 70%); }
 .card--1 .card-media-ph { background: linear-gradient(135deg, #241c2a, #15171a 70%); }
@@ -390,15 +398,24 @@ a:hover { color: var(--accent); }
   aspect-ratio: 16 / 9;
   border-radius: 10px;
   margin: 28px 0;
-  background: linear-gradient(135deg, #241f1c, #15171a 70%);
   position: relative;
   overflow: hidden;
 }
-.post-media::after {
+.post-media--empty {
+  background: linear-gradient(135deg, #241f1c, #15171a 70%);
+}
+.post-media--empty::after {
   content: "";
   position: absolute;
   inset: 0;
   background: radial-gradient(circle at 30% 30%, rgba(var(--accent-rgb), 0.18), transparent 60%);
+}
+.post-media--photo img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 .post-body { font-size: 1.05rem; color: #d9d6d0; }
 .post-body p { margin: 0 0 1.2em; }

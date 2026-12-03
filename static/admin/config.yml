@@ -68,7 +68,11 @@ collections:
       - { label: "Short Description", name: "description", widget: "string", required: false, hint: "Shown on the homepage card and archive — keep it to one line" }
       - { label: "Due Date", name: "due", widget: "datetime", required: false, hint: "Assignments/assessments only — also controls when it auto-expires off the dashboard" }
       - { label: "Close early", name: "closed", widget: "boolean", default: false, required: false, hint: "Turn on to pull this off the dashboard before its normal window ends" }
-      - { label: "Photos", name: "images", widget: "list", field: { label: "Image", name: "image", widget: "image" }, required: false }
+      - label: "Cover Photo"
+        name: "cover"
+        widget: "image"
+        required: false
+        hint: "Optional. Leave this blank and the first photo you drop into the body below is used automatically, the same way Blogger did it. Only set this if the first body photo isn't the one you want as the cover."
       - { label: "Body", name: "body", widget: "markdown" }
 
   - name: "about"

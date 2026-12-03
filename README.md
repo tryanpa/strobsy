@@ -30,6 +30,7 @@ Front matter fields:
 - `closed` — optional boolean; set `true` to manually pull a project/assignment/assessment off the dashboard early. It still stays in the public Archive — use this for "this one's done for the year, but the historical record stays up."
 - `number` — optional integer identifying a recurring curriculum item (e.g. `15` for "Warmup 15"), independent of which year it's taught. Used to find and sort items in the bank (see below) — not shown publicly.
 - `draft` — optional boolean, defaults to `false`. This is different from `closed`: `draft: true` makes Hugo exclude the post from the built site **entirely** — not just off the dashboard, but out of the Archive too. This is the "retired to the bank" state, covered next.
+- `cover` — optional image path. Leave it unset and the first photo found in the body is used automatically as the card thumbnail everywhere (same behavior as the old Blogger template). Only set this explicitly if the first body photo is a bad thumbnail — in that case it's also shown as a hero image at the top of the single post page (since otherwise it wouldn't be visible there at all). When left unset, no separate hero is shown on the single post page, since the same photo already appears in place within the body text.
 
 Every non-draft post stays in the public Archive forever regardless of the dashboard window rules above — those only control the homepage.
 
@@ -109,8 +110,10 @@ Collections in the CMS sidebar appear in the order they're listed in `static/adm
 - `data/nav.yml` — site navigation links, CMS-editable
 - `layouts/` — all custom templates (no theme folder — everything lives here directly)
   - `layouts/index.html` — the dashboard logic
+  - `layouts/posts/single.html` — the individual post page. This lives under `layouts/posts/`, not `layouts/_default/`, on purpose: in this Hugo version `_default/page.html` (used for About and anything in `content/pages/`) otherwise wins over `_default/single.html` for every page, posts included — keeping the post template section-scoped is what makes it actually take priority for posts.
   - `layouts/_default/warmups.html`, `layouts/_default/timeline.html` — the two narrower archive pages
   - `layouts/partials/view-toggle.html`, `layouts/partials/archive-row.html`, `layouts/partials/timeline-item.html` — shared bits for the archive pages
+  - `layouts/partials/card-cover.html`, `layouts/partials/explicit-cover.html` — resolve a post's cover image (see Content model above)
   - `layouts/partials/project-bucket.html` — Current vs. Still Open logic
   - `layouts/partials/is-active.html` — Assignment/Assessment active-or-expired logic
   - `layouts/partials/type-chip.html` — the colored label on each card
@@ -132,7 +135,7 @@ Collections in the CMS sidebar appear in the order they're listed in `static/adm
 
 ## Daily posting with the CMS admin (Sveltia CMS)
 
-A content editor lives at `/admin/` once this is deployed — a real web form for Title, Date, Type (dropdown), Description, Due Date, Closed, Photos, and the post body, instead of hand-editing Markdown front matter. It writes directly to your GitHub repo, which triggers a Cloudflare Pages rebuild automatically, same as any other push.
+A content editor lives at `/admin/` once this is deployed — a real web form for Title, Date, Type (dropdown), Description, Due Date, Closed, an optional Cover Photo, and the post body, instead of hand-editing Markdown front matter. It writes directly to your GitHub repo, which triggers a Cloudflare rebuild automatically, same as any other push.
 
 This needs two one-time setup steps under your own GitHub and Cloudflare accounts — I can't create these for you since they require your login:
 

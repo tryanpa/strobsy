@@ -1,0 +1,16 @@
+{{/*
+  Returns the best available cover image URL for a card thumbnail:
+  the explicit Cover Photo field if set, otherwise the first image
+  found in the rendered post body, otherwise an empty string (the
+  caller falls back to the decorative placeholder).
+  Usage: {{ $cover := partial "card-cover.html" $post }}
+*/}}
+{{ $post := . }}
+{{ $src := $post.Params.cover | default "" }}
+{{ if not $src }}
+  {{ $matches := findRE "<img[^>]*src=\"[^\"]*\"" $post.Content 1 }}
+  {{ if $matches }}
+    {{ $src = replaceRE "^<img[^>]*src=\"([^\"]*)\".*$" "$1" (index $matches 0) }}
+  {{ end }}
+{{ end }}
+{{ return $src }}
