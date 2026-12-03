@@ -10,7 +10,11 @@ closed: false
 images: []
 ---
 
+`<center>`
+
 ![](/images/uploads/jumps.jpg)
+
+`</center>`
 
 This project is inspired by Philippe Halsman's _Jumps_. You'll photograph a partner captured mid-air, as a portrait.
 
