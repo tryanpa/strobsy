@@ -9,6 +9,12 @@ due: 2026-12-17T09:17:00
 closed: false
 cover: ''
 cover_position: top
+learning_target: ''
+success_criteria:
+  - I can use photography techniques to capture movement and personality in a portrait inspired by Philippe Halsman's Jumpology photography.
+  - I can explain how Philippe Halsman used jumping to reveal a person's personality.
+  - I can select an appropriate location and direct a subject during a jump photography session.
+  - I can create a contact sheet displaying all the photographs from my photo shoot.
 images: []
 ---
 
