@@ -4,7 +4,7 @@ number: 82
 date: 2027-01-05T07:00:00
 draft: false
 worktype: warmup
-description: ''
+description: Reflect back on the purpose of a camera lens.
 due: ''
 closed: false
 cover: ''
