@@ -526,3 +526,41 @@ a:hover { color: var(--accent); }
   justify-content: space-between;
 }
 .footer-links a:hover { color: var(--accent); }
+
+/* ---------- Phones ---------- */
+/* The wordmark is 800x174. A fixed 150px height makes it 690px wide, so size
+   it by width instead and let the height follow. */
+.hero-wordmark { max-width: 100%; }
+.hero-wordmark-logo { width: 690px; max-width: 100%; height: auto; }
+
+/* Long links, pasted tables and embeds must not widen the page. */
+.post-body, .page-body { overflow-wrap: anywhere; }
+.post-body img, .page-body img, .post-body video, .page-body video { max-width: 100%; height: auto; }
+.post-body iframe, .page-body iframe { max-width: 100%; }
+.post-body table, .page-body table { display: block; max-width: 100%; overflow-x: auto; }
+
+@media (max-width: 580px) {
+  .wrap { padding-left: 18px; padding-right: 18px; }
+
+  .header-inner { height: auto; min-height: 50px; }
+  .main-nav { flex: 1; flex-wrap: wrap; justify-content: space-between; gap: 0 8px; }
+  .main-nav a { font-size: 0.8rem; letter-spacing: 0.04em; padding: 15px 0; }
+
+  .hero-inner { padding: 28px 18px 32px; }
+  .hero-wordmark { width: 100%; margin-bottom: 24px; }
+  .hero-wordmark-logo { margin: 0 auto; }
+
+  .dash-section { padding-top: 28px; }
+  .card-grid { gap: 18px; padding-bottom: 32px; }
+  .list-page, .post, .page { padding-top: 32px; }
+
+  /* Archive list: chip and date on one line, title on its own line. */
+  .archive-row-link { flex-wrap: wrap; gap: 6px 10px; align-items: center; }
+  .archive-row-title { order: 1; flex: 1 0 100%; }
+  .archive-row-due { margin-left: auto; }
+
+  /* Archive links: one per line, easy to tap. */
+  .archive-link-row { padding: 16px 18px 24px; }
+  .archive-link-row .feed-all { display: block; padding: 12px 0; }
+  .archive-link-sep { display: none; }
+}
