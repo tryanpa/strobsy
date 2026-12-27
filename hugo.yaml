@@ -28,3 +28,32 @@ markup:
   goldmark:
     renderer:
       unsafe: true
+
+# One RSS feed per worktype, for anything that wants to watch just one
+# category (a classroom dashboard, a feed reader, etc.) rather than
+# everything mixed together. The existing all-in-one feeds (/index.xml,
+# /posts/index.xml) are untouched -- these are in addition to those.
+outputFormats:
+  WarmupRSS:
+    mediaType: "application/rss+xml"
+    baseName: "warmup"
+    isPlainText: true
+    rel: "alternate"
+  ProjectRSS:
+    mediaType: "application/rss+xml"
+    baseName: "project"
+    isPlainText: true
+    rel: "alternate"
+  AssignmentRSS:
+    mediaType: "application/rss+xml"
+    baseName: "assignment"
+    isPlainText: true
+    rel: "alternate"
+  AssessmentRSS:
+    mediaType: "application/rss+xml"
+    baseName: "assessment"
+    isPlainText: true
+    rel: "alternate"
+
+outputs:
+  home: ["HTML", "RSS", "WarmupRSS", "ProjectRSS", "AssignmentRSS", "AssessmentRSS"]

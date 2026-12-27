@@ -4,6 +4,14 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>{{ if .IsHome }}{{ .Site.Title }} &mdash; {{ .Site.Params.tagline }}{{ else }}{{ .Title }} &middot; {{ .Site.Title }}{{ end }}</title>
+  {{/* RSS autodiscovery on every page: the all-in-one feed plus one per
+       worktype. URLs are fixed by the baseName set in hugo.yaml's
+       outputFormats, so they're just listed directly here. */}}
+  <link rel="alternate" type="application/rss+xml" href="{{ site.BaseURL }}index.xml" title="Strobsy: everything">
+  <link rel="alternate" type="application/rss+xml" href="{{ site.BaseURL }}warmup.xml" title="Strobsy: Warmups">
+  <link rel="alternate" type="application/rss+xml" href="{{ site.BaseURL }}project.xml" title="Strobsy: Projects">
+  <link rel="alternate" type="application/rss+xml" href="{{ site.BaseURL }}assignment.xml" title="Strobsy: Assignments">
+  <link rel="alternate" type="application/rss+xml" href="{{ site.BaseURL }}assessment.xml" title="Strobsy: Assessments">
   <meta name="description" content="{{ if .Description }}{{ .Description }}{{ else }}{{ .Site.Params.tagline }}{{ end }}">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>

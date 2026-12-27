@@ -1,0 +1,33 @@
+{{/*
+  Renders one complete RSS 2.0 document for posts of a single worktype.
+  Call with a dict: { "worktype": "warmup", "title": "Strobsy: Warmups", "url": .Permalink }
+  Usage: {{ partial "rss-channel.html" (dict "worktype" "warmup" "title" "Strobsy: Warmups" "url" .Permalink) }}
+*/}}
+{{ $worktype := .worktype }}
+{{ $title := .title }}
+{{ $selfURL := .url }}
+{{ $posts := where site.RegularPages "Type" "posts" }}
+{{ $posts = where $posts "Params.worktype" $worktype }}
+{{ $posts = $posts.ByDate.Reverse }}
+{{ $limit := site.Params.feedItemLimit | default 20 }}
+{{ $posts = $posts | first $limit }}
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>{{ $title }}</title>
+    <link>{{ site.BaseURL }}</link>
+    <description>{{ $title }}, most recent first.</description>
+    <generator>Hugo</generator>
+    <language>{{ site.LanguageCode }}</language>
+    {{ with $posts }}<lastBuildDate>{{ (index . 0).Date.Format "Mon, 02 Jan 2006 15:04:05 -0700" }}</lastBuildDate>{{ end }}
+    <atom:link href="{{ $selfURL }}" rel="self" type="application/rss+xml"/>
+    {{ range $posts }}
+    <item>
+      <title>{{ .Title }}</title>
+      <link>{{ .Permalink }}</link>
+      <pubDate>{{ .Date.Format "Mon, 02 Jan 2006 15:04:05 -0700" }}</pubDate>
+      <guid>{{ .Permalink }}</guid>
+      <description>{{ .Summary | html }}</description>
+    </item>
+    {{ end }}
+  </channel>
+</rss>
