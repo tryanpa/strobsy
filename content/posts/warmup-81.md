@@ -1,7 +1,7 @@
 ---
 title: Warmup 81
 number: 81
-date: 2026-12-27T10:14:00
+date: 2027-01-04T07:00:00
 draft: false
 worktype: warmup
 description: What is the difference between MANUAL mode and PROGRAM mode?
